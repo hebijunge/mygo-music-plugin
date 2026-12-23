@@ -1,0 +1,18 @@
+{
+  "id": "hebijunge-sources",
+  "name": "合璧音源",
+  "version": "1.0.0",
+  "main": "index.js",
+  "playback": "stream",
+  "permissions": {
+    "network": [
+      "music.163.com",
+      "*.music.126.net"
+    ]
+  },
+  "settings": [],
+  "navigation": [
+    { "builtin": "home" },
+    { "builtin": "liked" }
+  ]
+}
