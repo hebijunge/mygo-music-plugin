@@ -10,13 +10,17 @@
 ## 功能
 
 - 搜索单曲（`search`）、搜索建议（`suggest`）
-- 流式播放（`stream`）：免费曲目走官方外链 302 到 `*.music.126.net` 整曲；付费/无版权曲目明确拒收
+- 流式播放（`stream`）：`racePriority` 竞速链骨架，按独占窗错峰发起通道，上位失败立即接管、首胜后其余请求排空；当前已挂官方 `official-v1` 与 `outer-url` 两条通道，均校验最终直链为 `*.music.126.net` 官方 CDN，付费/无版权曲目明确拒收
 - 歌词（`lyrics`）、首页热门榜单（`home`）
 - 简体中文界面
 
 ## 权限
 
 仅申请 `network: ["music.163.com", "*.music.126.net"]`。
+
+## 扩展通道
+
+源码留档于私有仓 `mygo/hbijunge-sources.unobfuscated.js`。新增第三方取链通道时，在 `CHANNELS` 数组追加 `{ name, delay, run }` 并在 `plugin.json` 的 `permissions.network` 登记域名，再重新构建混淆产物。混淆须保留 `export` 函数名（MyGo 通过 `moejs.Compile` 的 `mod.Exports()` 静态识别能力）。
 
 ## 已知限制
 
