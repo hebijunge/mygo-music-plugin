@@ -9,17 +9,22 @@
 
 ## 功能
 
-- 三平台聚合搜索（`search`，每次各 20 首）、搜索建议（`suggest`）
-- 流式播放（`stream`）：`racePriority` 竞速链骨架，按独占窗错峰发起通道，上位失败立即接管、首胜后其余请求排空；每平台均校验最终直链为对应官方 CDN，并拒收试听片段
-  - 网易云：`official-v1`（320k）→ `outer-url`（128k）
-  - 酷我：`mobi.kuwo.cn` → `nmsublist.kuwo.cn`（128k 整曲）
-  - 咪咕：`listen-url` v2.0（128k 整曲）
-- 歌词（`lyrics`，网易云）、首页热门榜单（`home`）
-- 简体中文界面
+- 三平台聚合搜索（`search`，各 20 首交替归并，保证宿主截断前 10 条时三平台均可见）、搜索建议（`suggest`）
+- 封面（`artwork`）：三平台均取官方封面直链
+- 歌词（`lyrics`）：三平台均取官方 LRC
+- 流式播放（`stream`）：`racePriority` 竞速链骨架，按独占窗错峰发起通道，上位失败立即接管、首胜后其余请求排空；每平台校验最终直链为对应官方 CDN，并拒收试听片段
+  - 网易云：`official-v1`（320k/192k/128k mp3）→ `outer-url`（128k mp3）
+  - 酷我：`mobi.kuwo.cn` → `nmsublist.kuwo.cn`（128k mp3 整曲）
+  - 咪咕：`listen-url` v2.0（128k mp3 整曲）
+- 首页热门榜单（`home`）、简体中文界面
+
+## 音质
+
+三平台匿名公开链路均为 MP3 有损：网易云 `official-v1` 按实测码率标 320k/192k/128k（常见 320k），`outer-url` 与酷我、咪咕为 128k。无 FLAC/无损档，不虚标。
 
 ## 权限
 
-`network`：`music.163.com`、`*.music.126.net`、`search.kuwo.cn`、`mobi.kuwo.cn`、`nmsublist.kuwo.cn`、`*.kuwo.cn`、`pd.musicapp.migu.cn`、`c.musicapp.migu.cn`、`*.nf.migu.cn`。
+`network` 白名单：`music.163.com`、`*.music.126.net`、`p2.music.126.net`、`search.kuwo.cn`、`mobi.kuwo.cn`、`nmsublist.kuwo.cn`、`*.kuwo.cn`、`artistpicserver.kuwo.cn`、`*.kwcdn.kuwo.cn`、`www.kuwo.cn`、`pd.musicapp.migu.cn`、`c.musicapp.migu.cn`、`*.nf.migu.cn`、`d.musicapp.migu.cn`。
 
 ## 扩展通道
 
@@ -28,4 +33,4 @@
 ## 已知限制
 
 - 会员/付费曲目需平台会员，插件不外传账号也不绕过付费限制。
-- 音质由官方公开接口决定，按实测标注，不虚标无损。
+- 咪咕搜索响应无时长字段，部分曲目时长显示为 0:00（取链播放正常）。

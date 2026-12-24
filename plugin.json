@@ -1,20 +1,25 @@
 {
   "id": "hebijunge-sources",
   "name": "合璧音源",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "main": "index.js",
   "playback": "stream",
   "permissions": {
     "network": [
       "music.163.com",
       "*.music.126.net",
+      "p2.music.126.net",
       "search.kuwo.cn",
       "mobi.kuwo.cn",
       "nmsublist.kuwo.cn",
       "*.kuwo.cn",
+      "artistpicserver.kuwo.cn",
+      "*.kwcdn.kuwo.cn",
+      "www.kuwo.cn",
       "pd.musicapp.migu.cn",
       "c.musicapp.migu.cn",
-      "*.nf.migu.cn"
+      "*.nf.migu.cn",
+      "d.musicapp.migu.cn"
     ]
   },
   "settings": [],
