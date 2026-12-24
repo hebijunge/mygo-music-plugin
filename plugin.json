@@ -1,7 +1,7 @@
 {
   "id": "hebijunge-sources",
   "name": "合璧音源",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "main": "index.js",
   "playback": "stream",
   "permissions": {
