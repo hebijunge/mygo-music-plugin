@@ -1,7 +1,7 @@
 {
   "id": "hebijunge-sources",
   "name": "合璧音源",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "main": "index.js",
   "playback": "stream",
   "permissions": {
@@ -24,14 +24,13 @@
       "api.vkeys.cn",
       "molan.guoyue2010.cn",
       "open.douyin.com",
-      "y.gtimg.cn",
-      "*.douyinpic.com",
       "songsearch.kugou.com",
-      "c.y.qq.com",
-      "u.y.qq.com",
-      "*.qqmusic.qq.com",
+      "*.qq.com",
+      "*.gtimg.cn",
+      "*.douyinpic.com",
       "*.douyinstatic.com",
-      "*.douyinvod.com"
+      "*.douyinvod.com",
+      "*.bytednsdoc.com"
     ]
   },
   "settings": [],
