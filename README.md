@@ -13,18 +13,25 @@
 - 封面（`artwork`）：三平台均取官方封面直链
 - 歌词（`lyrics`）：三平台均取官方 LRC
 - 流式播放（`stream`）：`racePriority` 竞速链骨架，按独占窗错峰发起通道，上位失败立即接管、首胜后其余请求排空；每平台校验最终直链为对应官方 CDN，并拒收试听片段
-  - 网易云：`official-v1`（320k/192k/128k mp3）→ `outer-url`（128k mp3）
-  - 酷我：`mobi.kuwo.cn` → `nmsublist.kuwo.cn`（128k mp3 整曲）
-  - 咪咕：`listen-url` v2.0（128k mp3 整曲）
-- 首页热门榜单（`home`）、简体中文界面
+  - 网易云：**第三方公开通道 `api.byfuns.top/1/`**（exhigh 真 320k MP3 / lossless 真 FLAC 16bit，直出 `*.music.126.net`），官方 `outer-url` 仅作 128k 末位兜底；魔数守卫不虚标 24bit
+  - 酷我：`mobi.kuwo.cn` / `nmsublist.kuwo.cn`（`320kmp3` 真 320k、`2000kflac` 真 FLAC，128k 兜底）
+  - 咪咕：`listen-url` v2.0 PQ 基线 + 官方路径派生（HQ 320k MP3、SQ FLAC、ZQ24 FLAC 24bit，Range + `fLaC` 魔数验真）
 
 ## 音质
 
-三平台匿名公开链路均为 MP3 有损：网易云 `official-v1` 按实测码率标 320k/192k/128k（常见 320k），`outer-url` 与酷我、咪咕为 128k。无 FLAC/无损档，不虚标。
+支持 320k / FLAC（咪咕另支持 flac24bit），按宿主请求档位选择并如实回标，拿不到高档时降档交付、不虚标：
+
+| 平台 | 320k | FLAC | FLAC 24bit |
+|---|---|---|---|
+| 网易云（byfuns） | ✅ MP3 | ✅ 16bit | 降为 16bit FLAC |
+| 酷我 | ✅ MP3 | ✅ 16bit | 降为 16bit FLAC |
+| 咪咕 | ✅ MP3 | ✅ 16bit | ✅ 24bit（ZQ24 派生） |
+
+均为 MP3 / FLAC 有损与无损，无 atmos/master 声明。
 
 ## 权限
 
-`network` 白名单：`music.163.com`、`*.music.126.net`、`p2.music.126.net`、`search.kuwo.cn`、`mobi.kuwo.cn`、`nmsublist.kuwo.cn`、`*.kuwo.cn`、`artistpicserver.kuwo.cn`、`*.kwcdn.kuwo.cn`、`www.kuwo.cn`、`pd.musicapp.migu.cn`、`c.musicapp.migu.cn`、`*.nf.migu.cn`、`d.musicapp.migu.cn`。
+`network` 白名单：`music.163.com`、`*.music.126.net`、`p2.music.126.net`、`api.byfuns.top`、`search.kuwo.cn`、`mobi.kuwo.cn`、`nmsublist.kuwo.cn`、`*.kuwo.cn`、`artistpicserver.kuwo.cn`、`*.kwcdn.kuwo.cn`、`www.kuwo.cn`、`pd.musicapp.migu.cn`、`c.musicapp.migu.cn`、`*.nf.migu.cn`、`d.musicapp.migu.cn`。
 
 ## 扩展通道
 
