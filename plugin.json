@@ -1,7 +1,7 @@
 {
   "id": "hebijunge-sources",
   "name": "合璧音源",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "main": "index.js",
   "playback": "stream",
   "permissions": {
@@ -41,5 +41,7 @@
     {
       "builtin": "liked"
     }
-  ]
+  ],
+  "description": "六平台聚合音源：网易云、酷我、咪咕、QQ 音乐、汽水音乐、酷狗",
+  "repository": "https://github.com/hebijunge/mygo-music-plugin"
 }
